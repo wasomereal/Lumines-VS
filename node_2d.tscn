@@ -1,12 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://cirbu0nyutio3"]
+[gd_scene load_steps=7 format=3 uid="uid://cirbu0nyutio3"]
 
 [ext_resource type="Script" uid="uid://b7cw77gkcx6ns" path="res://Scripts/implementation/BaseGrid.cs" id="1_wtcfe"]
 [ext_resource type="PackedScene" uid="uid://cconvp1gn07e3" path="res://Prefabs/square.tscn" id="2_epypp"]
 [ext_resource type="PackedScene" uid="uid://cmkgwvi3nwuo4" path="res://Prefabs/animated_sprite_2d.tscn" id="3_0hol4"]
+[ext_resource type="Script" uid="uid://cf4ivln462g6s" path="res://Scripts/implementation/InteractionDemo.cs" id="4_0hol4"]
+[ext_resource type="Script" uid="uid://dqqaprfb2fxob" path="res://Scripts/implementation/hud.cs" id="5_q6r6c"]
+[ext_resource type="Script" uid="uid://cr61dnvkw45hf" path="res://Scripts/implementation/Gravity.cs" id="6_kdubu"]
 
 [node name="Node2D" type="Node2D"]
 
-[node name="Node" type="Node" parent="."]
+[node name="Grid" type="Node" parent="."]
 script = ExtResource("1_wtcfe")
 square = ExtResource("2_epypp")
 tile = ExtResource("3_0hol4")
@@ -17,3 +20,25 @@ Offset = Vector2(200, 120)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(580, 325)
+
+[node name="Node2" type="Node" parent="." node_paths=PackedStringArray("other")]
+script = ExtResource("4_0hol4")
+other = NodePath("../Grid")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("grav")]
+script = ExtResource("5_q6r6c")
+grav = NodePath("../the gravitator")
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_right = 0.095
+anchor_bottom = 0.107
+offset_left = 901.0
+offset_top = 53.0
+offset_right = 941.56
+offset_bottom = 53.664
+text = "gravity tick button"
+
+[node name="the gravitator" type="Node" parent="." node_paths=PackedStringArray("grid")]
+script = ExtResource("6_kdubu")
+grid = NodePath("../Grid")
